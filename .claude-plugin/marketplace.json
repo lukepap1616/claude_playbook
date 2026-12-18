@@ -1,0 +1,12 @@
+{
+  "name": "luke-playbook",
+  "owner": { "name": "luke" },
+  "description": "Luke's playbook: skills and safety hooks for claude.ai, Projects and Claude Code.",
+  "plugins": [
+    {
+      "name": "playbook",
+      "source": "./plugins/playbook",
+      "description": "Playbook skills (kickoff, handoff, spec, verify, ship, launch-check, explain, cost-check, backup, tidy-playbook) and safety hooks."
+    }
+  ]
+}
