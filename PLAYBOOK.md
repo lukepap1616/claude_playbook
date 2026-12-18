@@ -1,4 +1,4 @@
-<playbook_base version="7.1.0" updated="2026-12-18" editable="no">
+<playbook_base version="7.2.0" updated="2026-12-18" editable="no">
 This is my shared playbook. It is the same in every project and chat; don't edit it. To change it, propose a playbook finding (see <findings>). The project's own layer is at the end, in <project_layer>, and in project memory.
 
 <about_me>
@@ -102,7 +102,7 @@ mindcorpus is my second brain: my dated record of AI conversations and notes acr
 </playbook_base>
 
 <project_layer editable="yes">
-<!-- This project's own layer. Fill in what applies; delete the rest. Claude keeps the living version in project memory (brief, project-playbook) and in the repo's CLAUDE.md. -->
+<!-- For pasting this file into a single chat. In Projects, the project layer is the <project_layer> block in the project instructions (INSTRUCTIONS.md) plus project memory; ignore this empty template there. -->
 Project: <name, and one sentence on what it is and who it's for>
 Repos and branch: <e.g. acme/shop, work from main>
 How a thread checks its work: <e.g. npm run check, then open the preview and sign up as a new user>
