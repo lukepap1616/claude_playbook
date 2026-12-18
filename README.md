@@ -33,7 +33,7 @@ What can't be automatic: adding this repo and the Mac folder to each project's s
 mindcorpus runs on your Mac, and project threads run on cloud machines, so a project only sees it through a thread running on your Mac. Set this up once per Mac, then once per project:
 - **Once per Mac:** in the Claude desktop app, Settings, Claude Code, Remote Control: turn it on, set the dropdown to **Continue and start new sessions**, and add the folder `/Users/lukepapson/Claude Code` under Folders. Keep the app open while you work. In Terminal, `claude mcp list` should show the mindcorpus servers (that's what a Mac thread loads).
 - **Once per project:** Project settings, Environment, add `/Users/lukepapson/Claude Code` to **Folders Claude can use without asking**. Then say "run kickoff": it tests the link with a read-only mindcorpus call and pulls the project's past decisions.
-- After that, the coordinator sends every mindcorpus lookup to a thread on your Mac automatically. If your Mac is asleep or the app is closed, it says so and queues the lookup in project memory.
+- Optional. You can also just do mindcorpus work from your Mac at home: when a task needs mindcorpus and a thread can't reach it, it says so once ("This needs mindcorpus: do it from your Mac, or I'll queue it"), queues the lookup in project memory and keeps working. When you're at your Mac, say so and it works through the queue.
 - There's no account-wide switch that links every new project to your Mac; the per-project folder setting above is the closest thing, and it takes a few seconds.
 
 ## How updates reach you
@@ -43,6 +43,7 @@ mindcorpus runs on your Mac, and project threads run on cloud machines, so a pro
 - `PLAYBOOK.md` updates reach projects by themselves (this repo's CLAUDE.md and the playbook-base skill). Only `INSTRUCTIONS.md` changes need a re-paste.
 
 ## Versions
+- 7.3.0 (2026-12-18): mindcorpus is for when you're at your Mac. Threads say once per task when it's needed ("This needs mindcorpus: do it from your Mac, or I'll queue it"), queue the lookup in project memory and keep working; no more repeated "not reachable" lines. Instructions stub is now version 2.
 - 7.2.0 (2026-12-18): no more re-pasting. Projects get a short stable stub (INSTRUCTIONS.md); the full playbook loads by itself from this repo's CLAUDE.md and the new playbook-base skill; kickoff attaches this repo.
 - 7.1.0 (2026-12-18): mindcorpus is used on every task (checked before planning, saved back at the end with your yes, status stated in every thread's first reply); mindcorpus work goes to threads on your Mac; kickoff starts by connecting the project to your MacBook and testing mindcorpus; new project-layer line for the Mac folder.
 - 7.0.1 (2026-12-18): moved into this repo as a marketplace; tidy-playbook now works by PR and bumps the plugin version.
