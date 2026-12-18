@@ -20,6 +20,13 @@ and picks up new versions without re-uploading a zip.
 4. Open the new marketplace and turn on **Sync automatically**.
 5. Find the `playbook` plugin there and select **Add** (turn it on).
 
+## Connect every project to your MacBook (for mindcorpus)
+mindcorpus runs on your Mac, and project threads run on cloud machines, so a project only sees it through a thread running on your Mac. Set this up once per Mac, then once per project:
+- **Once per Mac:** in the Claude desktop app, Settings, Claude Code, Remote Control: turn it on, set the dropdown to **Continue and start new sessions**, and add the folder `/Users/lukepapson/Claude Code` under Folders. Keep the app open while you work. In Terminal, `claude mcp list` should show the mindcorpus servers (that's what a Mac thread loads).
+- **Once per project:** Project settings, Environment, add `/Users/lukepapson/Claude Code` to **Folders Claude can use without asking**. Then say "run kickoff": it tests the link with a read-only mindcorpus call and pulls the project's past decisions.
+- After that, the coordinator sends every mindcorpus lookup to a thread on your Mac automatically. If your Mac is asleep or the app is closed, it says so and queues the lookup in project memory.
+- There's no account-wide switch that links every new project to your Mac; the per-project folder setting above is the closest thing, and it takes a few seconds.
+
 ## How updates reach you
 - Changes come in as pull requests. You review and merge; nothing changes for you until you do.
 - claude.ai only pulls a new plugin version when `version` in `plugins/playbook/.claude-plugin/plugin.json` goes up, so every change under `plugins/` bumps it.
@@ -27,5 +34,6 @@ and picks up new versions without re-uploading a zip.
 - `PLAYBOOK.md` is not part of the plugin. When it changes, paste the new text into each project's instructions (it only reaches new threads).
 
 ## Versions
+- 7.1.0 (2026-12-18): mindcorpus is used on every task (checked before planning, saved back at the end with your yes, status stated in every thread's first reply); mindcorpus work goes to threads on your Mac; kickoff starts by connecting the project to your MacBook and testing mindcorpus; new project-layer line for the Mac folder.
 - 7.0.1 (2026-12-18): moved into this repo as a marketplace; tidy-playbook now works by PR and bumps the plugin version.
 - 7.0.0 (2026-12-18): Playbook v7.
