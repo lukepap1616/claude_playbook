@@ -1,6 +1,6 @@
 {
   "name": "playbook",
-  "version": "7.0.1",
+  "version": "7.2.0",
   "description": "Luke's playbook skills (kickoff, handoff, spec, verify, ship, launch-check, explain, cost-check, backup, tidy-playbook) and safety hooks for cloud threads and Claude Code.",
   "author": {
     "name": "luke"
